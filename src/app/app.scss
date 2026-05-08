@@ -1,0 +1,18 @@
+@use 'styles/variables' as v;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: v.$color-background;
+}
+
+.app__main {
+  width: 100%;
+  max-width: v.$container-max-width;
+  margin: 0 auto;
+  padding: v.$spacing-xl v.$spacing-lg;
+
+  @media (max-width: v.$bp-md) {
+    padding: v.$spacing-lg v.$spacing-md;
+  }
+}

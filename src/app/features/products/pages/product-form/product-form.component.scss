@@ -1,0 +1,115 @@
+@use 'styles/variables' as v;
+
+:host {
+  display: block;
+}
+
+.product-form {
+  background-color: v.$color-surface;
+  border-radius: v.$radius-md;
+  padding: v.$spacing-xl 0;
+  box-shadow: v.$shadow-sm;
+  max-width: 760px;
+  margin: 0 auto;
+
+  &__title {
+    margin: 0 v.$spacing-xl v.$spacing-xl;
+    padding: 0 0 v.$spacing-md;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid v.$color-text;
+  }
+
+  &__alert {
+    margin: 0 v.$spacing-xl v.$spacing-md;
+    padding: v.$spacing-sm v.$spacing-md;
+    background-color: color-mix(in srgb, v.$color-error 10%, white);
+    color: v.$color-error;
+    border: 1px solid v.$color-error;
+    border-radius: v.$radius-sm;
+    font-size: 0.8125rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: v.$spacing-sm v.$spacing-xl;
+    padding: 0 v.$spacing-xl;
+
+    @media (max-width: v.$bp-md) {
+      grid-template-columns: 1fr;
+      gap: v.$spacing-md;
+      padding: 0 v.$spacing-md;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-xs;
+
+    label {
+      font-weight: 500;
+      font-size: 0.8125rem;
+      color: v.$color-text;
+    }
+
+    input {
+      padding: v.$spacing-sm v.$spacing-md;
+      border: 1px solid v.$color-border-strong;
+      border-radius: v.$radius-sm;
+      background-color: v.$color-surface;
+      transition: border-color 0.15s ease;
+
+      &:focus {
+        outline: none;
+        border-color: v.$color-text;
+      }
+
+      &:disabled {
+        background-color: v.$color-background;
+        color: v.$color-text-muted;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__input--error {
+    border-color: v.$color-error !important;
+
+    &:focus {
+      border-color: v.$color-error !important;
+    }
+  }
+
+  &__error,
+  &__hint {
+    display: block;
+    min-height: 1rem;
+    line-height: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  &__error {
+    color: v.$color-error;
+  }
+
+  &__hint {
+    color: v.$color-text-muted;
+    font-weight: 400;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: v.$spacing-md;
+    margin-top: v.$spacing-2xl;
+    padding: 0 v.$spacing-xl;
+
+    @media (max-width: v.$bp-md) {
+      padding: 0 v.$spacing-md;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@use 'styles/variables' as v;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$spacing-md v.$spacing-lg;
+  background-color: v.$color-surface;
+  border-bottom: 1px solid v.$color-border;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+    color: v.$color-text;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  &__logo {
+    display: inline-flex;
+    color: v.$color-text;
+  }
+
+  &__title {
+    text-transform: uppercase;
+  }
+}

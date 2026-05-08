@@ -1,0 +1,133 @@
+<section class="products-page">
+  <div class="products-page__card">
+    <div class="products-page__filters">
+      <label class="visually-hidden" for="product-search">Buscar productos</label>
+      <input
+        id="product-search"
+        class="products-page__search"
+        type="search"
+        placeholder="Search..."
+        autocomplete="off"
+        [value]="query()"
+        (input)="onQueryChange($event)"
+      />
+      <a
+        class="btn btn--primary products-page__add"
+        routerLink="/productos/nuevo"
+      >
+        Agregar
+      </a>
+    </div>
+
+    @if (deleteError()) {
+      <p class="products-page__alert" role="alert">{{ deleteError() }}</p>
+    }
+
+    <div class="products-table__wrapper">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th scope="col">Logo</th>
+            <th scope="col">Nombre del producto</th>
+            <th scope="col">
+              <span class="products-table__th-text">Descripción</span>
+              <span class="products-table__info" aria-hidden="true">i</span>
+            </th>
+            <th scope="col">
+              <span class="products-table__th-text">Fecha de liberación</span>
+              <span class="products-table__info" aria-hidden="true">i</span>
+            </th>
+            <th scope="col">
+              <span class="products-table__th-text">Fecha de reestructuración</span>
+              <span class="products-table__info" aria-hidden="true">i</span>
+            </th>
+            <th scope="col" class="products-table__menu-col">
+              <span class="visually-hidden">Acciones</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (loading()) {
+            @for (_ of skeletonRows; track $index) {
+              <tr class="products-table__row products-table__row--skeleton" aria-hidden="true">
+                <td><span class="skeleton skeleton--circle"></span></td>
+                <td><span class="skeleton skeleton--bar"></span></td>
+                <td><span class="skeleton skeleton--bar"></span></td>
+                <td><span class="skeleton skeleton--bar skeleton--bar-sm"></span></td>
+                <td><span class="skeleton skeleton--bar skeleton--bar-sm"></span></td>
+                <td></td>
+              </tr>
+            }
+          } @else if (error()) {
+            <tr>
+              <td colspan="6" class="products-table__state products-table__state--error">
+                <p>{{ error() }}</p>
+                <button type="button" class="products-page__retry" (click)="load()">
+                  Reintentar
+                </button>
+              </td>
+            </tr>
+          } @else if (products().length === 0) {
+            <tr>
+              <td colspan="6" class="products-table__state">
+                No hay productos registrados.
+              </td>
+            </tr>
+          } @else if (filtered().length === 0) {
+            <tr>
+              <td colspan="6" class="products-table__state">
+                No se encontraron productos para "{{ query() }}".
+              </td>
+            </tr>
+          } @else {
+            @for (product of displayed(); track trackById($index, product)) {
+              <tr class="products-table__row">
+                <td>
+                  <app-product-logo [src]="product.logo" [alt]="product.name" />
+                </td>
+                <td class="products-table__cell--strong">{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.date_release | dateEs }}</td>
+                <td>{{ product.date_revision | dateEs }}</td>
+                <td class="products-table__menu-col">
+                  <app-row-menu
+                    (editClick)="onEdit(product)"
+                    (deleteClick)="onDeleteRequest(product)"
+                  />
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="products-page__footer">
+      <span class="products-page__count">
+        {{ filtered().length }} Resultados
+      </span>
+      <label class="products-page__page-size">
+        <span class="visually-hidden">Cantidad de registros por página</span>
+        <select
+          class="products-page__page-size-select"
+          [value]="pageSize()"
+          (change)="onPageSizeChange($event)"
+        >
+          @for (size of pageSizeOptions; track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+      </label>
+    </footer>
+  </div>
+</section>
+
+<app-confirm-dialog
+  [open]="!!productToDelete()"
+  [message]="deleteMessage()"
+  [busy]="deleting()"
+  confirmLabel="Confirmar"
+  cancelLabel="Cancelar"
+  (confirmed)="onDeleteConfirm()"
+  (cancelled)="onDeleteCancel()"
+/>
